@@ -151,6 +151,8 @@ fi
 if [[ "$ENABLED" -eq 1 ]]; then
     export MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS="${MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS:-1}"
 fi
+export MVK_CONFIG_SHOULD_MAXIMIZE_CONCURRENT_COMPILATION="${MVK_CONFIG_SHOULD_MAXIMIZE_CONCURRENT_COMPILATION:-1}"
+export MVK_CONFIG_SHADER_COMPRESSION_ALGORITHM="${MVK_CONFIG_SHADER_COMPRESSION_ALGORITHM:-3}"
 
 CMD=()
 WORKDIR=""
@@ -203,11 +205,15 @@ elif [[ "$MODE" == "proxy" ]]; then
         PREPEND_PATHS=()
         if [[ "$USE_DXVK" -eq 1 && -d "$SIKARUGIR_APP/Contents/Frameworks/renderer/dxvk/wine" ]]; then
             PREPEND_PATHS+=("$SIKARUGIR_APP/Contents/Frameworks/renderer/dxvk/wine")
+            export DXVK_ASYNC="${DXVK_ASYNC:-1}"
+            export DXVK_STATE_CACHE="${DXVK_STATE_CACHE:-1}"
             export DXVK_LOG_LEVEL="${DXVK_LOG_LEVEL:-info}"
             EXTRA_WINE_DLLS="d3d11,d3d10core=n,b"
         fi
         if [[ "$USE_D9VK" -eq 1 && -d "$SIKARUGIR_APP/Contents/Frameworks/renderer/d9vk/wine" ]]; then
             PREPEND_PATHS+=("$SIKARUGIR_APP/Contents/Frameworks/renderer/d9vk/wine")
+            export DXVK_ASYNC="${DXVK_ASYNC:-1}"
+            export DXVK_STATE_CACHE="${DXVK_STATE_CACHE:-1}"
             EXTRA_WINE_DLLS="${EXTRA_WINE_DLLS:+$EXTRA_WINE_DLLS;}d3d9=n,b"
         fi
         if [[ ${#PREPEND_PATHS[@]} -gt 0 ]]; then

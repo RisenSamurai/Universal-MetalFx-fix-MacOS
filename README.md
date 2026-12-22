@@ -138,6 +138,8 @@ Set these environment variables once in your Bottle configuration (no files insi
 ```bash
 export DYLD_FALLBACK_LIBRARY_PATH="/path/to/MetalFX-Anywhere/proxy:/usr/local/lib:${DYLD_FALLBACK_LIBRARY_PATH:-}"
 export MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS=1
+export MVK_CONFIG_SHOULD_MAXIMIZE_CONCURRENT_COMPILATION=1
+export DXVK_ASYNC=1
 export METALFX_OUTPUT_SCALE=1.5
 ```
 
