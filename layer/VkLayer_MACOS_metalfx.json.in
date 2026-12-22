@@ -1,0 +1,14 @@
+{
+    "file_format_version": "1.0.0",
+    "layer": {
+        "name": "VK_LAYER_MACOS_metalfx",
+        "type": "GLOBAL",
+        "library_path": "@METALFX_LAYER_LIBRARY_PATH@",
+        "api_version": "1.4.0",
+        "implementation_version": "1",
+        "description": "MetalFX-Anywhere Spatial Upscaling Layer for macOS Apple Silicon",
+        "platforms": [
+            "MACOS"
+        ]
+    }
+}
