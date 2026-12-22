@@ -35,6 +35,8 @@ Instead of replacing `VkSwapchainKHR` with a raw `CAMetalLayer.nextDrawable` loo
 
 ## Verified Test Results (Apple M3, 16 GB Unified Memory, macOS 27.3)
 
+![MetalFX-Anywhere v0.1.0 Benchmarks on Apple M3](docs/benchmarks_m3.png)
+
 All numbers below are directly measured via built-in `METALFX_TELEMETRY_DIR` (`summary.json` + `frametimes.csv`):
 
 ### Test 1 — Native macOS Vulkan (`vkcube` + `VK_LAYER_KHRONOS_validation`)
